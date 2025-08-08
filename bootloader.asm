@@ -1,23 +1,20 @@
 [BITS 16]
 [ORG 0x7C00]
 
-_START:
-    MOV SI, STRING
+MSG DB "Hello Bootloader", 0
 
-.LOOP:
+start:
+    MOV SI, MSG
+
+PRINT_LOOP:
     LODSB
     OR AL, AL
-    JZ .LOOP
+    JZ DONE
+    MOV AH, 0x0E
     INT 0x10
-    JMP DONE
-
+    JMP PRINT_LOOP
 DONE:
     JMP $
 
-TIMES 
-    510 - ( $ - $$ ) DB 0
-
-STRING:
-    DB "BOOTLOADER BASICS" DB 0x0A
-
+TIMES 510 - ($ - $$) DB 0
 DW 0xAA55
