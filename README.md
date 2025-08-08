@@ -1,2 +1,2 @@
-# bootloader
-Um simples bootloader em Assembly 16bits
+# BOOTLOADER
+Um pequeno exemplo de um bootloader 

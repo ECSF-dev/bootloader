@@ -1,0 +1,23 @@
+[BITS 16]
+[ORG 0x7C00]
+
+_START:
+    MOV SI, STRING
+
+.LOOP:
+    LODSB
+    OR AL, AL
+    JZ .LOOP
+    INT 0x10
+    JMP DONE
+
+DONE:
+    JMP $
+
+TIMES 
+    510 - ( $ - $$ ) DB 0
+
+STRING:
+    DB "BOOTLOADER BASICS" DB 0x0A
+
+DW 0xAA55
